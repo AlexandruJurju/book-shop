@@ -18,7 +18,7 @@ namespace BookShop.WebApi;
 
 internal static class DependencyInjection
 {
-    public static void AddApplication(this IHostApplicationBuilder builder, Assembly[] moduleAssemblies)
+    public static void AddApplication(this IHostApplicationBuilder builder, Assembly[] assemblies)
     {
         IServiceCollection services = builder.Services;
 
@@ -29,7 +29,7 @@ internal static class DependencyInjection
 
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
-        services.AddValidatorsFromAssemblies(moduleAssemblies, includeInternalTypes: true);
+        services.AddValidatorsFromAssemblies(assemblies, includeInternalTypes: true);
     }
 
 

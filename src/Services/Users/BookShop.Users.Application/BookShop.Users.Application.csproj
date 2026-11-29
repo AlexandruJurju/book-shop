@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Application\BuildingBlocks.Application.csproj" />
+        <ProjectReference Include="..\..\..\..\..\building-blocks-dotnet\src\BuildingBlocks.Application\BuildingBlocks.Application.csproj" />
         <ProjectReference Include="..\BookShop.Users.Domain\BookShop.Users.Domain.csproj" />
         <ProjectReference Include="..\BookShop.Users.Contracts\BookShop.Users.Contracts.csproj" />
     </ItemGroup>

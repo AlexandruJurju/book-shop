@@ -1,40 +1,40 @@
 <Solution>
     <Folder Name="/Aspire/">
-        <Project Path="src/Aspire/BookShop.Shared/BookShop.Shared.csproj" />
-        <Project Path="src/Aspire/BookShop.AppHost/BookShop.AppHost.csproj" />
-        <Project Path="src/Aspire/BookShop.ServiceDefaults/BookShop.ServiceDefaults.csproj" />
+        <Project Path="src/Aspire/BookShop.Shared/BookShop.Shared.csproj"/>
+        <Project Path="src/Aspire/BookShop.AppHost/BookShop.AppHost.csproj"/>
+        <Project Path="src/Aspire/BookShop.ServiceDefaults/BookShop.ServiceDefaults.csproj"/>
     </Folder>
     <Folder Name="/BuildingBlocks/">
-        <Project Path="src/BuildingBlocks/BuildingBlocks.Application/BuildingBlocks.Application.csproj" />
-        <Project Path="src/BuildingBlocks/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj" />
-        <Project Path="src\BuildingBlocks\BuildingBlocks.Api\BuildingBlocks.Api.csproj" />
-        <Project Path="src\BuildingBlocks\BuildingBlocks.Domain\BuildingBlocks.Domain.csproj" />
+        <Project Path="../building-blocks-dotnet/src/BuildingBlocks.Api/BuildingBlocks.Api.csproj"/>
+        <Project Path="../building-blocks-dotnet/src/BuildingBlocks.Domain/BuildingBlocks.Domain.csproj"/>
+        <Project Path="../building-blocks-dotnet/src/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj"/>
+        <Project Path="../building-blocks-dotnet/src/BuildingBlocks.Application/BuildingBlocks.Application.csproj"/>
     </Folder>
     <Folder Name="/Services/">
-        <Project Path="src/BookShop.WebApi/BookShop.WebApi.csproj" />
+        <Project Path="src/BookShop.WebApi/BookShop.WebApi.csproj"/>
     </Folder>
     <Folder Name="/Services/Cart/">
-        <Project Path="src/Services/Cart/BookShop.Cart.Application/BookShop.Cart.Application.csproj" />
-        <Project Path="src/Services/Cart/BookShop.Cart.Domain/BookShop.Cart.Domain.csproj" />
-        <Project Path="src/Services/Cart/BookShop.Cart.Infrastructure/BookShop.Cart.Infrastructure.csproj" />
-        <Project Path="src\Services\Cart\BookShop.Cart.Api\BookShop.Cart.Api.csproj" />
+        <Project Path="src/Services/Cart/BookShop.Cart.Application/BookShop.Cart.Application.csproj"/>
+        <Project Path="src/Services/Cart/BookShop.Cart.Domain/BookShop.Cart.Domain.csproj"/>
+        <Project Path="src/Services/Cart/BookShop.Cart.Infrastructure/BookShop.Cart.Infrastructure.csproj"/>
+        <Project Path="src\Services\Cart\BookShop.Cart.Api\BookShop.Cart.Api.csproj"/>
     </Folder>
     <Folder Name="/Services/Catalog/">
-        <Project Path="src/Services/Catalog/BookShop.Catalog.Api/BookShop.Catalog.Api.csproj" />
-        <Project Path="src/Services/Catalog/BookShop.Catalog.Application/BookShop.Catalog.Application.csproj" />
-        <Project Path="src/Services/Catalog/BookShop.Catalog.Domain/BookShop.Catalog.Domain.csproj" />
-        <Project Path="src/Services/Catalog/BookShop.Catalog.Infrastructure/BookShop.Catalog.Infrastructure.csproj" />
+        <Project Path="src/Services/Catalog/BookShop.Catalog.Api/BookShop.Catalog.Api.csproj"/>
+        <Project Path="src/Services/Catalog/BookShop.Catalog.Application/BookShop.Catalog.Application.csproj"/>
+        <Project Path="src/Services/Catalog/BookShop.Catalog.Domain/BookShop.Catalog.Domain.csproj"/>
+        <Project Path="src/Services/Catalog/BookShop.Catalog.Infrastructure/BookShop.Catalog.Infrastructure.csproj"/>
     </Folder>
     <Folder Name="/Services/Users/">
-        <Project Path="src/Services/Users/BookShop.Users.Api/BookShop.Users.Api.csproj" />
-        <Project Path="src/Services/Users/BookShop.Users.Application/BookShop.Users.Application.csproj" />
-        <Project Path="src/Services/Users/BookShop.Users.Contracts/BookShop.Users.Contracts.csproj" />
-        <Project Path="src/Services/Users/BookShop.Users.Domain/BookShop.Users.Domain.csproj" />
-        <Project Path="src/Services/Users/BookShop.Users.Infrastructure/BookShop.Users.Infrastructure.csproj" />
+        <Project Path="src/Services/Users/BookShop.Users.Api/BookShop.Users.Api.csproj"/>
+        <Project Path="src/Services/Users/BookShop.Users.Application/BookShop.Users.Application.csproj"/>
+        <Project Path="src/Services/Users/BookShop.Users.Contracts/BookShop.Users.Contracts.csproj"/>
+        <Project Path="src/Services/Users/BookShop.Users.Domain/BookShop.Users.Domain.csproj"/>
+        <Project Path="src/Services/Users/BookShop.Users.Infrastructure/BookShop.Users.Infrastructure.csproj"/>
     </Folder>
     <Folder Name="/Solution Items/">
-        <File Path=".editorconfig" />
-        <File Path="Directory.Build.props" />
-        <File Path="Directory.Packages.props" />
+        <File Path=".editorconfig"/>
+        <File Path="Directory.Build.props"/>
+        <File Path="Directory.Packages.props"/>
     </Folder>
 </Solution>

@@ -18,16 +18,16 @@ builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-Assembly[] moduleApplicationAssemblies =
+Assembly[] assemblies =
 [
     BookShop.Catalog.Application.AssemblyMarker.Assembly,
     BookShop.Users.Application.AssemblyMarker.Assembly,
     BookShop.Cart.Application.AssemblyMarker.Assembly
 ];
 
-builder.AddApplication(moduleApplicationAssemblies);
+builder.AddApplication(assemblies);
 builder.AddPresentation();
-builder.AddInfrastructure(moduleApplicationAssemblies);
+builder.AddInfrastructure(assemblies);
 
 builder.AddCatalogModule();
 builder.AddUsersModule();
