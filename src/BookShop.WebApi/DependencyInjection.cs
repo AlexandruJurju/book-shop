@@ -53,7 +53,7 @@ internal static class DependencyInjection
         services.AddCustomAuthentication();
         services.AddCustomAuthorization();
 
-        builder.AddCustomCacheInMemory();
+        builder.AddCustomCacheDistributed(ResourceNames.Redis);
 
         services.AddCustomWolverineRabbitMq(configuration, moduleAssemblies, ResourceNames.RabbitMq);
 
