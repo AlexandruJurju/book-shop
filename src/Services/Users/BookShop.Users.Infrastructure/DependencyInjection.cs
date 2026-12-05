@@ -1,4 +1,5 @@
 ﻿using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BookShop.Users.Application.Abstractions.Data;
 using BookShop.Users.Application.Abstractions.Idempotency;
 using BookShop.Users.Application.Abstractions.Identity;
@@ -26,7 +27,7 @@ public static class DependencyInjection
         IServiceCollection services = builder.Services;
         IConfigurationManager configuration = builder.Configuration;
 
-        builder.AddCustomPostgresDbContext<UsersDbContext>(Resources.Postgres, Services.Users);
+        builder.AddCustomPostgresDbContext<UsersDbContext>(ResourceNames.Postgres, ServiceNames.Users);
         services.AddScoped<IUsersDbContext>(provider => provider.GetRequiredService<UsersDbContext>());
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<UsersDbContext>());
 
@@ -48,6 +49,7 @@ public static class DependencyInjection
                 KeycloakOptions keycloakOptions = serviceProvider.GetRequiredService<IOptions<KeycloakOptions>>().Value;
 
                 httpClient.BaseAddress = new Uri(keycloakOptions.AdminUrl);
+                httpClient.Timeout = TimeSpan.FromSeconds(30);
             })
             .AddHttpMessageHandler<KeycloakAuthDelegatingHandler>();
 

@@ -1,5 +1,6 @@
 ﻿using BookShop.Cart.Application.Abstractions.Data;
 using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BuildingBlocks.Infrastructure.Outbox;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +12,7 @@ public sealed class CartDbContext(
 {
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema(Services.Cart);
+        modelBuilder.HasDefaultSchema(ServiceNames.Cart);
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CartDbContext).Assembly);
 

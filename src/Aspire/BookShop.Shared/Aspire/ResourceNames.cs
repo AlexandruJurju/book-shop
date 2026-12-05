@@ -1,6 +1,6 @@
-﻿namespace BookShop.Shared;
+﻿namespace BookShop.Shared.Aspire;
 
-public static class Resources
+public static class ResourceNames
 {
     public const string Postgres = "postgres";
     public const string Redis = "redis";

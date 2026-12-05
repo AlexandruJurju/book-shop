@@ -1,5 +1,6 @@
 ﻿using System.Data.Common;
 using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BookShop.Users.Application.Abstractions.Idempotency;
 using BuildingBlocks.Application.Abstractions.Data;
 using BuildingBlocks.Infrastructure.Outbox;
@@ -19,7 +20,7 @@ internal sealed class DomainEventConsumerRepository(
             $"""
              SELECT EXISTS(
                  SELECT 1
-                 FROM {Services.Users}.outbox_message_consumers
+                 FROM {ServiceNames.Users}.outbox_message_consumers
                  WHERE outbox_message_id = @OutboxMessageId AND
                        name = @Name
              )
@@ -36,7 +37,7 @@ internal sealed class DomainEventConsumerRepository(
 
         const string sql =
             $"""
-             INSERT INTO {Services.Users}.outbox_message_consumers(outbox_message_id, name)
+             INSERT INTO {ServiceNames.Users}.outbox_message_consumers(outbox_message_id, name)
              VALUES (@OutboxMessageId, @Name)
              """;
 

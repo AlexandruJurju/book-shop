@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.Common;
 using System.Text.Json;
 using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BuildingBlocks.Application.Abstractions.Data;
 using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.Outbox;
@@ -23,7 +24,7 @@ internal sealed class OutboxProcessorJob(
     ILogger<OutboxProcessorJob> logger
 ) : IJob
 {
-    private static string SchemaName => Services.Users;
+    private static string SchemaName => ServiceNames.Users;
 
     public async ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
     {

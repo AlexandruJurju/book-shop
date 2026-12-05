@@ -3,7 +3,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\..\..\..\building-blocks-dotnet\src\BuildingBlocks.Application\BuildingBlocks.Application.csproj" />
         <ProjectReference Include="..\BookShop.Users.Domain\BookShop.Users.Domain.csproj" />
-        <ProjectReference Include="..\BookShop.Users.Contracts\BookShop.Users.Contracts.csproj" />
+        <ProjectReference Include="..\BookShop.Users.IntegrationEvents\BookShop.Users.IntegrationEvents.csproj" />
     </ItemGroup>
 
     <ItemGroup>

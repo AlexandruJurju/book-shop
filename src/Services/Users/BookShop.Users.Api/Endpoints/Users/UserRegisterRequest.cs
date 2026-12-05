@@ -1,4 +1,4 @@
-namespace BookShop.Users.Contracts;
+namespace BookShop.Users.Api.Endpoints.Users;
 
 public sealed record UserRegisterRequest(
     string Username,

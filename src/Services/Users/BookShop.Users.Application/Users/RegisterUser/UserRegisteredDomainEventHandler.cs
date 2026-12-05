@@ -1,9 +1,8 @@
 ﻿using Ardalis.Result;
 using BookShop.Users.Application.Abstractions.Idempotency;
-using BookShop.Users.Application.Users.GetUser;
-using BookShop.Users.Contracts;
-using BookShop.Users.Contracts.IntegrationEvents;
+using BookShop.Users.Application.Users.GetUserById;
 using BookShop.Users.Domain.Users.Events;
+using BookShop.Users.IntegrationEvents;
 using BuildingBlocks.Application.EventBus;
 using Mediator;
 using Microsoft.Extensions.Logging;
@@ -19,15 +18,17 @@ public sealed class UserRegisteredDomainEventHandler(
 {
     protected override async ValueTask HandleIdempotent(UserRegisteredDomainEvent notification, CancellationToken cancellationToken)
     {
-        Result<UserResponse> result = await mediator.Send(new GetUserQuery(notification.UserId), cancellationToken);
+        Result<UserResponse> result = await mediator.Send(new GetUserByIdQuery(notification.UserId), cancellationToken);
 
         if (!result.IsSuccess)
         {
             throw new ApplicationException();
         }
 
+        UserResponse user = result.Value;
+
         await bus.PublishAsync(
-            new UserRegisteredIntegrationEvent(notification.OccurredAtUtc, result.Value.Id, result.Value.Email),
+            new UserRegisteredIntegrationEvent(notification.OccurredAtUtc, user.Id, user.Email),
             cancellationToken
         );
     }

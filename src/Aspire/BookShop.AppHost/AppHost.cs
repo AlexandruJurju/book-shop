@@ -1,13 +1,11 @@
-using Aspire.Hosting;
-using Aspire.Hosting.ApplicationModel;
-using BookShop.Shared;
+using BookShop.Shared.Aspire;
 
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
 
 IResourceBuilder<ParameterResource> pgUser = builder.AddParameter("postgres-user", "app_user", secret: false);
 IResourceBuilder<ParameterResource> pgPassword = builder.AddParameter("postgres-password", "super-secret-password", secret: true);
 IResourceBuilder<PostgresServerResource> postgres = builder
-    .AddPostgres(Resources.Postgres, port: 5432)
+    .AddPostgres(ResourceNames.Postgres, port: 5432)
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume()
     .WithUserName(pgUser)
@@ -16,25 +14,26 @@ IResourceBuilder<PostgresServerResource> postgres = builder
 IResourceBuilder<ParameterResource> keycloakAdminUsername = builder.AddParameter("keycloak-user", "admin", secret: false);
 IResourceBuilder<ParameterResource> keycloakAdminPassword = builder.AddParameter("keycloak-password", "admin", secret: true);
 IResourceBuilder<KeycloakResource> keycloak = builder
-    .AddKeycloak(Resources.Keycloak, 8080, keycloakAdminUsername, keycloakAdminPassword)
+    .AddKeycloak(ResourceNames.Keycloak, 8080, keycloakAdminUsername, keycloakAdminPassword)
+    .WithImageTag("26.5")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 
 IResourceBuilder<ParameterResource> rabbitMqUsername = builder.AddParameter("rabbitmq-user", "admin", secret: false);
 IResourceBuilder<ParameterResource> rabbitMqPassword = builder.AddParameter("rabbitmq-password", "admin", secret: true);
-IResourceBuilder<RabbitMQServerResource> rabbitmq = builder.AddRabbitMQ(Resources.RabbitMq, rabbitMqUsername, rabbitMqPassword)
+IResourceBuilder<RabbitMQServerResource> rabbitmq = builder.AddRabbitMQ(ResourceNames.RabbitMq, rabbitMqUsername, rabbitMqPassword)
     .WithManagementPlugin()
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 
 IResourceBuilder<ParameterResource> redisPassword = builder.AddParameter("redis-password", "admin", secret: true);
-IResourceBuilder<RedisResource> redis = builder.AddRedis(Resources.Redis, port: 6379, password: redisPassword)
+IResourceBuilder<RedisResource> redis = builder.AddRedis(ResourceNames.Redis, port: 6379, password: redisPassword)
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 
 IResourceBuilder<ParameterResource> mongoUsername = builder.AddParameter("mongo-user", "app_user", secret: false);
 IResourceBuilder<ParameterResource> mongoPassword = builder.AddParameter("mongo-password", "super-secret-password", secret: true);
-IResourceBuilder<MongoDBServerResource> mongo = builder.AddMongoDB(Resources.Mongo, userName: mongoUsername, password: mongoPassword)
+IResourceBuilder<MongoDBServerResource> mongo = builder.AddMongoDB(ResourceNames.Mongo, userName: mongoUsername, password: mongoPassword)
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 

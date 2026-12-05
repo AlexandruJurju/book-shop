@@ -12,7 +12,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasKey(user => user.Id);
 
-        builder.Property(user => user.UserName)
+        builder.Property(user => user.Username)
             .HasMaxLength(200);
 
         builder.Property(user => user.Email)

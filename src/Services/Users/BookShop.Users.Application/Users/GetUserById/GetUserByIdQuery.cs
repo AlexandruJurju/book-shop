@@ -1,21 +1,28 @@
 ﻿using Ardalis.Result;
 using BookShop.Users.Application.Abstractions.Data;
-using BookShop.Users.Contracts;
 using BookShop.Users.Domain.Users;
 using BuildingBlocks.Application.CQRS;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookShop.Users.Application.Users.GetUser;
+namespace BookShop.Users.Application.Users.GetUserById;
 
-public sealed class GetUserQueryHandler(
-    IUsersDbContext usersDbContext
-) : IQueryHandler<GetUserQuery, UserResponse>
+public sealed record GetUserByIdQuery(
+    Guid UserId
+) : ICacheableQuery<UserResponse>
 {
-    public async ValueTask<Result<UserResponse>> Handle(GetUserQuery request, CancellationToken cancellationToken)
+    public string Key => CacheKeys.ById(UserId);
+    public TimeSpan Expiration => TimeSpan.FromMinutes(5);
+}
+
+public sealed class GetUserByIdQueryHandler(
+    IUsersDbContext usersDbContext
+) : IQueryHandler<GetUserByIdQuery, UserResponse>
+{
+    public async ValueTask<Result<UserResponse>> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
     {
         UserResponse? user = await usersDbContext.Users
             .Where(user => user.Id == request.UserId)
-            .Select(user => new UserResponse(user.Id, user.UserName, user.Email))
+            .Select(user => UserResponse.From(user))
             .SingleOrDefaultAsync(cancellationToken);
 
         if (user == null)

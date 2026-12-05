@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BuildingBlocks.Api.OpenApi;
 using BuildingBlocks.Application.CQRS.Behaviors;
 using BuildingBlocks.Infrastructure.Authentication;
@@ -25,13 +25,18 @@ internal static class DependencyInjection
         builder.Services.AddMediator((MediatorOptions options) =>
         {
             options.ServiceLifetime = ServiceLifetime.Scoped;
-        });
 
-        services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+            options.PipelineBehaviors =
+            [
+                typeof(LoggingBehavior<,>),
+                typeof(ValidationBehavior<,>),
+                typeof(PerformanceBehavior<,>),
+                typeof(QueryCachingBehavior<,>)
+            ];
+        });
 
         services.AddValidatorsFromAssemblies(assemblies, includeInternalTypes: true);
     }
-
 
     public static void AddPresentation(this IHostApplicationBuilder builder)
     {
@@ -50,9 +55,9 @@ internal static class DependencyInjection
 
         builder.AddCustomCacheInMemory();
 
-        services.AddCustomWolverineRabbitMq(configuration, moduleAssemblies, Resources.RabbitMq);
+        services.AddCustomWolverineRabbitMq(configuration, moduleAssemblies, ResourceNames.RabbitMq);
 
-        services.AddCustomPostgres(configuration, Resources.Postgres);
+        services.AddCustomPostgres(configuration, ResourceNames.Postgres);
         services.AddScoped<IInterceptor, InsertOutboxMessagesInterceptor>();
         services.AddScoped<IInterceptor, SoftDeleteInterceptor>();
         services.AddScoped<IInterceptor, AuditableEntityInterceptor>();

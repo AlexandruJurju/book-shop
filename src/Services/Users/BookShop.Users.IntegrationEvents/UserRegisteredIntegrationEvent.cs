@@ -1,6 +1,6 @@
 ﻿using BuildingBlocks.Application.EventBus;
 
-namespace BookShop.Users.Contracts.IntegrationEvents;
+namespace BookShop.Users.IntegrationEvents;
 
 public sealed record UserRegisteredIntegrationEvent(
     DateTime OccurredAtUtc,

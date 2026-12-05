@@ -1,6 +1,7 @@
 ﻿using BookShop.Cart.Application.Abstractions.Data;
 using BookShop.Cart.Infrastructure.Persistence;
 using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BuildingBlocks.Infrastructure.EntityFramework;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -13,7 +14,7 @@ public static class DependencyInjection
     {
         IServiceCollection services = builder.Services;
 
-        builder.AddCustomPostgresDbContext<CartDbContext>(Resources.Postgres, Services.Cart);
+        builder.AddCustomPostgresDbContext<CartDbContext>(ResourceNames.Postgres, ServiceNames.Cart);
         services.AddScoped<ICartDbContext>(provider => provider.GetRequiredService<CartDbContext>());
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CartDbContext>());
     }

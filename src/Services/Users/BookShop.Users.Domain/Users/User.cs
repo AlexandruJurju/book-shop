@@ -8,15 +8,15 @@ public sealed class User : Entity<Guid>, IAggregateRoot
     // For EF Core
     private User() { }
 
-    private User(Guid id, string userName, string email, string identityId)
+    private User(Guid id, string username, string email, string identityId)
     {
         Id = id;
-        UserName = userName;
+        Username = username;
         Email = email;
         IdentityId = identityId;
     }
 
-    public string UserName { get; private set; }
+    public string Username { get; private set; }
     public string Email { get; private set; }
     public string IdentityId { get; private set; }
 

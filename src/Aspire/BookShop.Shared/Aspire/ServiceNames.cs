@@ -1,6 +1,6 @@
-namespace BookShop.Shared;
+namespace BookShop.Shared.Aspire;
 
-public static class Services
+public static class ServiceNames
 {
     public const string Catalog = "catalog";
     public const string Users = "users";

@@ -1,4 +1,4 @@
-﻿using BookShop.Users.Contracts.IntegrationEvents;
+﻿using BookShop.Users.IntegrationEvents;
 using BuildingBlocks.Application.EventBus;
 
 namespace BookShop.Cart.Application.IntegrationEventsHandlers;

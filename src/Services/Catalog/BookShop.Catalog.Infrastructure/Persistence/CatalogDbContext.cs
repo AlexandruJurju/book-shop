@@ -2,6 +2,7 @@
 using BookShop.Catalog.Domain.Authors;
 using BookShop.Catalog.Domain.Books;
 using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookShop.Catalog.Infrastructure.Persistence;
@@ -15,7 +16,7 @@ public sealed class CatalogDbContext(
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema(Services.Catalog);
+        modelBuilder.HasDefaultSchema(ServiceNames.Catalog);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogDbContext).Assembly);
     }
 }

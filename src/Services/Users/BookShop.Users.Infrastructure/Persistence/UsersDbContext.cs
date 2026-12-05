@@ -1,4 +1,5 @@
 ﻿using BookShop.Shared;
+using BookShop.Shared.Aspire;
 using BookShop.Users.Application.Abstractions.Data;
 using BookShop.Users.Domain.Users;
 using BuildingBlocks.Infrastructure.Outbox;
@@ -15,7 +16,7 @@ public sealed class UsersDbContext(
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema(Services.Users);
+        modelBuilder.HasDefaultSchema(ServiceNames.Users);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(UsersDbContext).Assembly);
         modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
         modelBuilder.ApplyConfiguration(new OutboxMessageConsumerConfiguration());

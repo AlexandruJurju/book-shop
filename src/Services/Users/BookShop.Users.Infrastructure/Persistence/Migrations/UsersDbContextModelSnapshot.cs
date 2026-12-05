@@ -16,7 +16,7 @@ partial class UsersDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261122113752_RemovedMassTransitInbox";
+    public override string LastMigrationId => "20261129110634_UpdateUsername";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -111,11 +111,11 @@ partial class UsersDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("text")
                     .HasColumnName("identity_id");
 
-                b.Property<string>("UserName")
+                b.Property<string>("Username")
                     .IsRequired()
                     .HasMaxLength(200)
                     .HasColumnType("character varying(200)")
-                    .HasColumnName("user_name");
+                    .HasColumnName("username");
 
                 b.HasKey("Id")
                     .HasName("pk_users");
