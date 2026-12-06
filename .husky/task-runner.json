@@ -1,0 +1,20 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "format",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": ["tool", "run", "dotnet-csharpier", "--", "."],
+      "include": [
+        "**/*.cs",
+        "**/*.csproj",
+        "**/*.props",
+        "**/*.targets",
+        "**/*.editorconfig",
+        "**/*.sln",
+        "**/*.slnx"
+      ]
+    }
+  ]
+}
