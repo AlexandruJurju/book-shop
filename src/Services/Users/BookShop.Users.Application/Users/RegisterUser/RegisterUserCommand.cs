@@ -3,6 +3,7 @@ using BookShop.Users.Application.Abstractions.Data;
 using BookShop.Users.Application.Abstractions.Identity;
 using BookShop.Users.Domain.Users;
 using BuildingBlocks.Application.CQRS;
+using FluentValidation;
 
 namespace BookShop.Users.Application.Users.RegisterUser;
 
@@ -11,6 +12,16 @@ public sealed record RegisterUserCommand(
     string Email,
     string Password
 ) : ICommand<Guid>;
+
+internal sealed class RegisterUserCommandValidator : AbstractValidator<RegisterUserCommand>
+{
+    public RegisterUserCommandValidator()
+    {
+        RuleFor(c => c.UserName).NotEmpty();
+        RuleFor(c => c.Email).EmailAddress();
+        RuleFor(c => c.Password).MinimumLength(8);
+    }
+}
 
 public sealed class RegisterUserCommandHandler(
     IUsersDbContext usersDbContext,

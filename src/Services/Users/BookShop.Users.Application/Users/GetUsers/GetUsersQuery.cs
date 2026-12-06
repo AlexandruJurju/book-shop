@@ -1,6 +1,7 @@
 ﻿using Ardalis.Result;
 using BookShop.Users.Application.Abstractions.Data;
 using BookShop.Users.Application.Users.GetUserById;
+using BookShop.Users.Contracts;
 using BuildingBlocks.Application.CQRS;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,7 +17,7 @@ public sealed class GetUsersQueryHandler(
     public async ValueTask<Result<IReadOnlyCollection<UserResponse>>> Handle(GetUsersQuery request, CancellationToken cancellationToken)
     {
         List<UserResponse> users = await dbContext.Users
-            .Select(user => UserResponse.From(user))
+            .Select(UserProjections.ToResponse())
             .ToListAsync(cancellationToken);
 
         return users;

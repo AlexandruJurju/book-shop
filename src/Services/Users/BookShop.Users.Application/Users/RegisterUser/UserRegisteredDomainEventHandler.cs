@@ -2,7 +2,8 @@
 using BookShop.Users.Application.Abstractions.Idempotency;
 using BookShop.Users.Application.Users.GetUserById;
 using BookShop.Users.Domain.Users.Events;
-using BookShop.Users.IntegrationEvents;
+using BookShop.Users.Contracts;
+using BookShop.Users.Contracts.IntegrationEvents;
 using BuildingBlocks.Application.EventBus;
 using Mediator;
 using Microsoft.Extensions.Logging;

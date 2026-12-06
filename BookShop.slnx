@@ -30,6 +30,11 @@
         <Project Path="src/Services/Users/BookShop.Users.Application/BookShop.Users.Application.csproj" />
         <Project Path="src/Services/Users/BookShop.Users.Domain/BookShop.Users.Domain.csproj" />
         <Project Path="src/Services/Users/BookShop.Users.Infrastructure/BookShop.Users.Infrastructure.csproj" />
-        <Project Path="src\Services\Users\BookShop.Users.IntegrationEvents\BookShop.Users.IntegrationEvents.csproj" />
+        <Project Path="src\Services\Users\BookShop.Users.Contracts\BookShop.Users.Contracts.csproj" />
+    </Folder>
+    <Folder Name="/Solution Items/">
+        <File Path="Directory.Build.props" />
+        <File Path="Directory.Packages.props" />
+        <File Path=".editorconfig" />
     </Folder>
 </Solution>

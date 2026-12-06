@@ -1,5 +1,6 @@
 ﻿using Ardalis.Result;
 using BookShop.Users.Application.Abstractions.Data;
+using BookShop.Users.Contracts;
 using BookShop.Users.Domain.Users;
 using BuildingBlocks.Application.CQRS;
 using Microsoft.EntityFrameworkCore;
@@ -22,7 +23,7 @@ public sealed class GetUserByIdQueryHandler(
     {
         UserResponse? user = await usersDbContext.Users
             .Where(user => user.Id == request.UserId)
-            .Select(user => UserResponse.From(user))
+            .Select(UserProjections.ToResponse())
             .SingleOrDefaultAsync(cancellationToken);
 
         if (user == null)

@@ -1,7 +1,7 @@
 using Ardalis.Result;
 using Ardalis.Result.AspNetCore;
 using BookShop.Users.Application.Users.GetUserByEmail;
-using BookShop.Users.Application.Users.GetUserById;
+using BookShop.Users.Contracts;
 using BuildingBlocks.Api.Endpoints;
 using Mediator;
 using Microsoft.AspNetCore.Builder;

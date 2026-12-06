@@ -1,7 +1,9 @@
 using Ardalis.Result;
 using BookShop.Users.Application.Abstractions.Data;
 using BookShop.Users.Application.Users.GetUserById;
+using BookShop.Users.Contracts;
 using BuildingBlocks.Application.CQRS;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookShop.Users.Application.Users.GetUserByEmail;
@@ -9,6 +11,15 @@ namespace BookShop.Users.Application.Users.GetUserByEmail;
 public sealed record GetUserByEmailQuery(
     string Email
 ) : IQuery<UserResponse>;
+
+internal sealed class GetUserByEmailValidator : AbstractValidator<GetUserByEmailQuery>
+{
+    public GetUserByEmailValidator()
+    {
+        RuleFor(x => x.Email)
+            .EmailAddress();
+    }
+}
 
 public sealed class GetUserByEmailQueryHandler(
     IUsersDbContext usersDbContext
@@ -18,7 +29,7 @@ public sealed class GetUserByEmailQueryHandler(
     {
         UserResponse? user = await usersDbContext.Users
             .Where(user => user.Email == request.Email)
-            .Select(user => UserResponse.From(user))
+            .Select(UserProjections.ToResponse())
             .SingleOrDefaultAsync(cancellationToken);
 
         if (user is null)
