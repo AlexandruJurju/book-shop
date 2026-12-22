@@ -4,7 +4,4 @@
         <ProjectReference Include="..\..\..\BuildingBlocks\src\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj"/>
         <ProjectReference Include="..\BookShop.Users.Application\BookShop.Users.Application.csproj"/>
     </ItemGroup>
-    <ItemGroup>
-      <Folder Include="Persistence\Migrations\" />
-    </ItemGroup>
 </Project>
