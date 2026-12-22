@@ -9,7 +9,7 @@ namespace BookShop.Users.Application.Users.GetUserById;
 
 public sealed record GetUserByIdQuery(
     Guid UserId
-) : ICacheableQuery<UserResponse>
+) : IQuery<UserResponse>, ICacheableQuery
 {
     public string Key => CacheKeys.ById(UserId);
     public TimeSpan Expiration => TimeSpan.FromMinutes(5);

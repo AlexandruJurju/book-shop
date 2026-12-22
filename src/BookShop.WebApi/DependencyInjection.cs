@@ -31,7 +31,8 @@ internal static class DependencyInjection
                 typeof(LoggingBehavior<,>),
                 typeof(ValidationBehavior<,>),
                 typeof(PerformanceBehavior<,>),
-                typeof(QueryCachingBehavior<,>)
+                typeof(QueryCachingBehavior<,>),
+                typeof(CommandCacheInvalidationBehavior<,>)
             ];
         });
 
